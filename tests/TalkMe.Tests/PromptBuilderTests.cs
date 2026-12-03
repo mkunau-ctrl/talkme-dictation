@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Text;
 using System.Text.Json;
 using TalkMe.Core;
@@ -60,9 +60,17 @@ public class PromptBuilderTests
     public async System.Threading.Tasks.Task Prompt_mode_uses_claude_result()
     {
         var p = new FakePrompts { Result = "## Ziel\nWebseite für einen Friseur." };
-        string r = await DictationText.FinishAsync(Dictation, new Settings(), null, default, p);
+        string r = await DictationText.FinishAsync(Dictation, new Settings { PolishMode = PolishMode.Ki }, null, default, p);
         Assert.Equal("## Ziel\nWebseite für einen Friseur.", r);
         Assert.StartsWith("baue mir", p.Got, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async System.Threading.Tasks.Task Prompt_mode_stays_offline_when_ki_not_chosen()
+    {
+        var p = new FakePrompts { Result = "x" };
+        await DictationText.FinishAsync(Dictation, new Settings { PolishMode = PolishMode.Regeln }, null, default, p);
+        Assert.Null(p.Got);
     }
 
     [Fact]

@@ -20,7 +20,7 @@ public static class DictationText
         IPromptBuilder? prompts = null)
     {
         var (cleaned, fertig, promptBody) = VorbereitenMitPrompt(recognized, settings);
-        if (promptBody != null && prompts != null && settings.PromptWithClaude)
+        if (promptBody != null && prompts != null && settings.PromptWithClaude && settings.PolishMode == PolishMode.Ki) // nur wenn Online-KI gewaehlt ist: im Modus Regeln/Aus verlaesst kein Text den PC
         {
             try
             {

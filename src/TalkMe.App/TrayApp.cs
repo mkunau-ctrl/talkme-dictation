@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using TalkMe.Asr;
 using TalkMe.Core;
 
@@ -123,6 +123,17 @@ internal sealed class TrayApp : ApplicationContext
         Paths.Log("SIMULATION ENDE");
     }
 
+    /// <summary>Verbindungen zu Erkennung und KI schon waehrend des Sprechens aufbauen.</summary>
+    private void WarmConnections()
+    {
+        try
+        {
+            if (_settings.AsrProvider == AsrProvider.Groq) TalkMe.Polish.GroqAsr.Warm("https://api.groq.com/openai/v1/models");
+            if (_settings.PolishMode == PolishMode.Ki) TalkMe.Polish.DeepSeekPolisher.Warm();
+        }
+        catch { }
+    }
+
     /// <summary>Cloud-Erkennung gewaehlt UND Schluessel vorhanden: lokales Modell nur als spaeter Rueckfall.</summary>
     private bool CloudMode() => CloudRecording.Create(_settings) != null;
 
@@ -241,6 +252,7 @@ internal sealed class TrayApp : ApplicationContext
         try
         {
             _cloudRec = CloudRecording.Create(_settings);
+            if (_cloudRec != null) WarmConnections();
             // Mit Cloud: kein lokales Mitlaufen (spart ca. 1 GB RAM und CPU); Rueckfall erkennt spaeter aus dem gespeicherten Audio.
             // Ohne Cloud: wie bisher lokal live.
             _session = _cloudRec == null ? new LiveSession(_host, Paths.VadModel) : null;

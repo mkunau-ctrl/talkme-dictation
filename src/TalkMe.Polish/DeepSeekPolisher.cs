@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using TalkMe.Core;
 
@@ -35,6 +35,9 @@ public sealed class DeepSeekPolisher : IKiPolisher
     }
 
     public string Model => DefaultModel;
+
+    /// <summary>Baut die HTTPS-Verbindung vorab auf (beim Start der Aufnahme), damit der erste Aufruf kein TLS-Handshake mehr braucht.</summary>
+    public static void Warm() => Connections.Warm(Shared, "https://openrouter.ai/api/v1/models");
 
     /// <summary>Schluessel aus der Umgebungsvariable; fehlt er, wird gar nicht erst gesendet.</summary>
     public static string? KeyFromEnvironment() => Environment.GetEnvironmentVariable(KeyVariable);

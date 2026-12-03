@@ -1,4 +1,4 @@
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using TalkMe.Core;
@@ -13,6 +13,9 @@ namespace TalkMe.Polish;
 public abstract class CloudAsrBase : ICloudAsr
 {
     private static readonly HttpClient Shared = new() { Timeout = Timeout.InfiniteTimeSpan };
+
+    /// <summary>Verbindung zum Anbieter vorab aufbauen (spart den TLS-Handshake nach dem Loslassen).</summary>
+    public static void Warm(string url) => Connections.Warm(Shared, url);
 
     protected readonly string Key;
     private readonly HttpClient _http;
