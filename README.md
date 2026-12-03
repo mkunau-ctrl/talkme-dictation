@@ -11,6 +11,8 @@ Diktieren für Windows nach dem Prinzip von Wispr Flow: **Taste halten, sprechen
 
 Windows 10/11 (64 Bit). Unabhängiges Projekt, nicht mit Wispr verbunden.
 
+Nutzt du TalkMe über den Zugang von jemand anderem (Team)? Dann gilt [ANLEITUNG-TEAM.md](ANLEITUNG-TEAM.md).
+
 ## Mit deinem eigenen Claude installieren (empfohlen)
 
 Du brauchst [Claude Code](https://claude.com/claude-code) und [Git](https://git-scm.com). Dann in einer PowerShell:

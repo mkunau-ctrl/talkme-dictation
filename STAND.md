@@ -1,6 +1,6 @@
 # TalkMe – Stand und Übergabe (für andere KI-Assistenten oder Entwickler)
 
-Stand: 2026-12-03, Version 0.4.13. Wer hier mit ChatGPT, Claude oder anderen Werkzeugen weiterarbeitet: erst diese Datei, dann `CLAUDE.md` und `README.md` lesen.
+Stand: 2026-12-03, Version 0.4.14. Wer hier mit ChatGPT, Claude oder anderen Werkzeugen weiterarbeitet: erst diese Datei, dann `CLAUDE.md` und `README.md` lesen.
 
 ## Ablauf eines Diktats
 
