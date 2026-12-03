@@ -1,13 +1,13 @@
 # TalkMe – Stand und Übergabe (für andere KI-Assistenten oder Entwickler)
 
-Stand: 2026-12-03, Version 0.4.11. Wer hier mit ChatGPT, Claude oder anderen Werkzeugen weiterarbeitet: erst diese Datei, dann `CLAUDE.md` und `README.md` lesen.
+Stand: 2026-12-03, Version 0.4.12. Wer hier mit ChatGPT, Claude oder anderen Werkzeugen weiterarbeitet: erst diese Datei, dann `CLAUDE.md` und `README.md` lesen.
 
 ## Ablauf eines Diktats
 
 1. Rechte Strg halten → Aufnahme (`Recorder`), Audio liegt im RAM (`CloudRecording`) und als Sicherung auf der Platte (`AudioArchive`).
 2. Loslassen → Cloud-Erkennung: Groq Whisper large-v3-turbo (`GroqAsr`, `AsrFlow.RecognizeAsync`). ElevenLabs/OpenAI sind wählbar.
 3. Fällt die Cloud aus oder ist zu langsam → lokales Modell (sherpa-onnx, `LiveSession`) erkennt aus dem gespeicherten Audio; das Modell wird erst dann geladen (spart ca. 1 GB RAM).
-4. KI-Glättung über OpenRouter (`DeepSeekPolisher`, Modell `deepseek/deepseek-v4.1-flash-1017`, Zero Data Retention, Routing nach Latenz, bevorzugt Doubleword, dann Particle AI; gemessen 0,3 s), Stil-Beispiele aus dem eigenen Verlauf (`StyleMemory`), Fehler/Zeitlimit → Regel-Glättung (`PolishPipeline`).
+4. KI-Glättung über OpenRouter (`DeepSeekPolisher`, Modell `deepseek/deepseek-v4.1-flash-1017`, Zero Data Retention, Routing nach Latenz, bevorzugt Cohere, dann Wafer wegen des Preisziels von ca. 10 ct/Tag bei 14 h Sprechzeit; gemessen 0,9 s bzw. 0,66 s, Doubleword w�re 0,4 s aber ca. doppelt so teuer), Stil-Beispiele aus dem eigenen Verlauf (`StyleMemory`), Fehler/Zeitlimit → Regel-Glättung (`PolishPipeline`).
 5. Sagt der Nutzer „ich möchte einen Prompt machen …“ und ist die Glättung auf „KI“, formuliert ein Claude-Modell über OpenRouter einen ausführlichen Prompt (`OpenRouterPromptBuilder`), sonst gliedert `PromptStructurer` offline.
 6. Einfügen am Cursor (`Inserter`); gibt es kein Textfeld, bleibt der Text in der Zwischenablage.
 

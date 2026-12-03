@@ -71,9 +71,10 @@ public sealed class DeepSeekPolisher : IKiPolisher
                     allow_fallbacks = true,
                     // 2026-12-03: sort=latency statt price. Gemessen (ZDR, gleicher Text): price 1,8-4,8 s, latency 0,2-0,5 s
                     // (anderer Anbieter, gleiche Qualitaet). Der Preisdeckel unten bleibt.
-                    // 2026-12-03 gemessen (ZDR, realistischer Prompt, je 3 Laeufe): Doubleword ca. 0,3 s, Particle AI ca. 0,35 s, Wafer/InferenceNet ca. 0,5 s,
-                    // guenstigster Anbieter (Sail) ca. 1,1 s. Preisunterschied je Diktat unter 0,02 ct -> Geschwindigkeit gewinnt. Ausfall -> naechster nach Latenz.
-                    order = new[] { "Doubleword", "Particle AI" },
+                    // 2026-12-03 gemessen (ZDR, 537 Tokens rein / 66 raus): Cohere 0,9 s und 0,002 ct, Wafer 0,66 s und 0,0039 ct,
+                    // Doubleword 0,41 s und 0,0045 ct, Sail 2,0 s und 0,0014 ct. Vorgabe: Glaettung hoechstens ca. 10 ct je Tag bei 14 h Sprechzeit
+                    // -> Cohere zuerst (ca. 7 ct/Tag), dann Wafer; sonst schnellster verfuegbarer Anbieter.
+                    order = new[] { "Cohere", "Wafer" },
                     sort = "latency",
                     max_price = new { prompt = 0.30, completion = 1.50 },
                 },
