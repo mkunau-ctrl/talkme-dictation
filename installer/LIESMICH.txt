@@ -1,0 +1,27 @@
+TalkMe – Diktieren auf Windows, komplett offline
+=================================================
+
+INSTALLIEREN
+1. ZIP entpacken (Rechtsklick > Alle extrahieren).
+2. Doppelklick auf "Installieren.cmd".
+   Falls Windows SmartScreen warnt ("Der Computer wurde durch Windows geschützt"):
+   "Weitere Informationen" > "Trotzdem ausführen". (Das Programm ist noch nicht signiert.)
+3. Beim ersten Start lädt TalkMe einmalig das Sprachmodell (~105 MB). Danach läuft alles offline.
+
+BENUTZEN
+- In ein Textfeld klicken, RECHTE STRG-TASTE HALTEN, sprechen, loslassen -> der Text steht da.
+- Zweimal kurz tippen = freihändig diktieren. Nochmal drücken = fertig, Esc = abbrechen.
+- "neue Zeile" / "neuer Absatz" sagen für Zeilenumbrüche.
+- Einstellungen: Doppelklick auf das blaue TalkMe-Symbol unten rechts (ggf. unter dem ^-Pfeil).
+- Verlauf: Rechtsklick auf das Symbol > Verlauf.
+
+GRENZEN (Version 0.1)
+- Nur Deutsch.
+- In Fenster, die als Administrator laufen (z. B. Task-Manager), kann TalkMe nichts einfügen (Windows-Schutz).
+
+DATENSCHUTZ
+Audio und Text verlassen den Rechner nie. Internet nur für den einmaligen Modell-Download.
+Daten: %APPDATA%\TalkMe (Einstellungen, Verlauf, Sprachmodell).
+
+ENTFERNEN
+Doppelklick auf "Deinstallieren.cmd".
