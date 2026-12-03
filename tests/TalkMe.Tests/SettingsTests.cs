@@ -1,4 +1,4 @@
-using TalkMe.Core;
+﻿using TalkMe.Core;
 
 namespace TalkMe.Tests;
 
@@ -96,7 +96,7 @@ public class SettingsTests : IDisposable
         Assert.Equal(PolishMode.Regeln, s.PolishMode);
         Assert.Equal(3, s.ModelUnloadMinutes);
         Assert.Equal("deepseek/deepseek-v4.1-flash-1017", s.KiModel);
-        Assert.Equal(4000, s.KiTimeoutMs);
+        Assert.Equal(6000, s.KiTimeoutMs);
         Assert.Equal(AsrProvider.Groq, s.AsrProvider);
         Assert.Equal(8000, s.AsrTimeoutMs);
     }
@@ -149,7 +149,7 @@ public class SettingsTests : IDisposable
         s.StyleProfiles = new()
         {
             new StyleProfile { Id = "email", Name = "E-Mail", Instruction = "Schreibe freundlich." },
-            new StyleProfile { Id = "", Name = "ungültig", Instruction = "" },
+            new StyleProfile { Id = "", Name = "ungÃ¼ltig", Instruction = "" },
         };
         s.SelectedStyleProfileId = "email";
         s.Save(File_);

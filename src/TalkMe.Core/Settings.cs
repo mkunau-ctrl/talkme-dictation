@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace TalkMe.Core;
@@ -60,7 +60,7 @@ public sealed class Settings
     /// <summary>Laenger als so viele Sekunden glaetten -> unbearbeiteten Text einfuegen.</summary>
     public int PolishTimeoutSeconds { get; set; } = 20;
     /// <summary>KI-Glaettung (PolishMode.Ki): Zeitlimit je Diktat in Millisekunden; danach gilt sofort die Regel-Glaettung.</summary>
-    public int KiTimeoutMs { get; set; } = 4000;
+    public int KiTimeoutMs { get; set; } = 6000; // Sail (billigster Anbieter) braucht ca. 1-2 s, Ausreisser mehr
     /// <summary>KI-Modell bei OpenRouter; Schluessel kommt aus der Umgebungsvariable TALKME_OPENROUTER_KEY.</summary>
     public string KiModel { get; set; } = "deepseek/deepseek-v4.1-flash-1017";
     /// <summary>Prompt-Modus ("ich möchte einen Prompt machen"): ein Claude-Modell (OpenRouter, gleicher Schluessel) formuliert den ausfuehrlichen Prompt; sonst/bei Fehler die Offline-Gliederung.</summary>

@@ -73,8 +73,8 @@ public sealed class DeepSeekPolisher : IKiPolisher
                     // (anderer Anbieter, gleiche Qualitaet). Der Preisdeckel unten bleibt.
                     // 2026-12-03 gemessen (ZDR, 537 Tokens rein / 66 raus): Cohere 0,9 s und 0,002 ct, Wafer 0,66 s und 0,0039 ct,
                     // Doubleword 0,41 s und 0,0045 ct, Sail 2,0 s und 0,0014 ct. Vorgabe: Glaettung hoechstens ca. 10 ct je Tag bei 14 h Sprechzeit
-                    // -> Cohere zuerst (ca. 7 ct/Tag), dann Wafer; sonst schnellster verfuegbarer Anbieter.
-                    order = new[] { "Cohere", "Wafer" },
+                    // -> 2026-12-03 auf Wunsch (Wartezeit egal, Preis zaehlt): Sail Research zuerst (ca. 5 ct/Tag), dann Cohere; sonst schnellster verfuegbare Anbieter.
+                    order = new[] { "Sail Research", "Cohere" },
                     sort = "latency",
                     max_price = new { prompt = 0.30, completion = 1.50 },
                 },
