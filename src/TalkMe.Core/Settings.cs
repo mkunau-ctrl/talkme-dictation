@@ -65,8 +65,8 @@ public sealed class Settings
     public string KiModel { get; set; } = "deepseek/deepseek-v4.1-flash-1017";
     /// <summary>Prompt-Modus ("ich möchte einen Prompt machen"): ein Claude-Modell (OpenRouter, gleicher Schluessel) formuliert den ausfuehrlichen Prompt; sonst/bei Fehler die Offline-Gliederung.</summary>
     public bool PromptWithClaude { get; set; } = true;
-    public string PromptKiModel { get; set; } = "anthropic/claude-sonnet-4.6";
-    public int PromptKiTimeoutMs { get; set; } = 30000;
+    public string PromptKiModel { get; set; } = "anthropic/claude-haiku-5.5";
+    public int PromptKiTimeoutMs { get; set; } = 12000; // Haiku 5.5: ca. 5 s
     /// <summary>Stil-Gedaechtnis: aehnliche fruehere Diktate (history.json) als Vorbild fuer die KI und gelernte Fachwoerter fuer die Erkennung.</summary>
     public bool LearnStyle { get; set; } = true;
     public int StyleExamples { get; set; } = 3;
@@ -125,7 +125,7 @@ public sealed class Settings
         PromptKiTimeoutMs = Math.Clamp(PromptKiTimeoutMs, 3000, 90000);
         StyleExamples = Math.Clamp(StyleExamples, 0, 6);
         if (string.IsNullOrWhiteSpace(PromptKiModel) || !PromptKiModel.StartsWith("anthropic/", StringComparison.Ordinal))
-            PromptKiModel = "anthropic/claude-sonnet-4.6";
+            PromptKiModel = "anthropic/claude-haiku-5.5";
         if (!Enum.IsDefined(AsrProvider)) AsrProvider = AsrProvider.Groq;
         if (!string.Equals(KiModel, AllowedKiModel, StringComparison.Ordinal))
             KiModel = AllowedKiModel;

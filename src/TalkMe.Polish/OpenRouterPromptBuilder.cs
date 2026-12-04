@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using TalkMe.Core;
 
@@ -11,7 +11,7 @@ namespace TalkMe.Polish;
 /// </summary>
 public sealed class OpenRouterPromptBuilder : IPromptBuilder
 {
-    public const string DefaultModel = "anthropic/claude-sonnet-4.6";
+    public const string DefaultModel = "anthropic/claude-haiku-5.5";
 
     private static readonly HttpClient Shared = new() { Timeout = Timeout.InfiniteTimeSpan };
 
@@ -34,9 +34,10 @@ public sealed class OpenRouterPromptBuilder : IPromptBuilder
         "sofort verwendbaren Prompt für ein KI-Modell oder einen Coding-Agenten schreiben.\n" +
         "Vorgaben:\n" +
         "- Sprache des Auftrags beibehalten (meist Deutsch). Ton seriös, präzise und professionell.\n" +
-        "- Gliedere klar mit kurzen Überschriften, etwa: Rolle und Kontext, Ziel, Anforderungen, Randbedingungen, Vorgehen, Format der Ausgabe, Qualitätskriterien.\n" +
+        "- Gliedere mit kurzen Überschriften (Rolle und Kontext, Ziel, Anforderungen, Randbedingungen, Format der Ausgabe, Offene Punkte). " +
+        "Kompakte Stichpunkte statt Fließtext, ohne Wiederholungen, insgesamt höchstens etwa 300 Wörter.\n" +
         "- Übernimm alle Angaben des Sprechers vollständig und korrigiere offensichtliche Erkennungsfehler. Erfinde keine Fakten, Namen, Zahlen oder Dateien.\n" +
-        "- Wo Angaben fehlen, aber für ein gutes Ergebnis nötig sind, schreibe am Ende einen Abschnitt \"Offene Punkte\" mit kurzen Rückfragen oder klar benannten Annahmen.\n" +
+        "- Fehlende, aber nötige Angaben als kurze Rückfragen oder klar benannte Annahmen unter \"Offene Punkte\".\n" +
         "- Gib ausschließlich den fertigen Prompt aus – ohne Einleitung, Erklärung oder Anführungszeichen drumherum.";
 
     public async Task<string?> BuildAsync(string spokenTask, string? styleInstruction, CancellationToken ct)
@@ -54,7 +55,7 @@ public sealed class OpenRouterPromptBuilder : IPromptBuilder
                     new { role = "system", content = system },
                     new { role = "user", content = "<auftrag>\n" + spokenTask.Trim() + "\n</auftrag>" },
                 },
-                max_tokens = 2500,
+                max_tokens = 1000,
                 temperature = 0.3,
                 provider = new { zdr = true, allow_fallbacks = true },
                 usage = new { include = true },
